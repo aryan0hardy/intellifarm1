@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: linear-gradient(135deg, #f0f4f8 0%, #e8f5e9 50%, #f5f0eb 100%);
+    background-attachment: fixed;
+    color: #1e293b;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.03);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.25);
+  }
+}
+
+@layer components {
+  /* Glassmorphism Card */
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-xl rounded-2xl border border-white/50 shadow-[0_8px_32px_rgba(0,0,0,0.06)] p-5;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .glass-card:hover {
+    @apply shadow-[0_12px_48px_rgba(0,0,0,0.1)] border-white/80;
+    transform: translateY(-3px);
+  }
+
+  /* Premium Card */
+  .card {
+    @apply bg-white/80 backdrop-blur-lg rounded-2xl border border-white/60 shadow-[0_4px_20px_rgba(0,0,0,0.05)] p-5;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .card:hover {
+    @apply shadow-[0_8px_30px_rgba(0,0,0,0.08)];
+    transform: translateY(-2px);
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply bg-emerald-600 text-white px-5 py-2.5 rounded-xl font-medium hover:bg-emerald-700 transition-all duration-200 flex items-center gap-2 text-sm shadow-[0_2px_8px_rgba(16,185,129,0.25)] hover:shadow-[0_4px_16px_rgba(16,185,129,0.35)];
+  }
+
+  .btn-secondary {
+    @apply bg-white/80 text-slate-700 border border-slate-200/80 px-5 py-2.5 rounded-xl font-medium hover:bg-slate-50/80 transition-all duration-200 flex items-center gap-2 text-sm shadow-[0_2px_8px_rgba(0,0,0,0.04)];
+  }
+
+  .btn-outline {
+    @apply border border-emerald-500/40 text-emerald-700 px-5 py-2.5 rounded-xl font-medium hover:bg-emerald-50/50 transition-all duration-200 flex items-center gap-2 text-sm;
+  }
+
+  .btn-glass {
+    @apply bg-white/40 backdrop-blur-md text-slate-700 border border-white/60 px-5 py-2.5 rounded-xl font-medium hover:bg-white/60 transition-all duration-200 flex items-center gap-2 text-sm;
+  }
+
+  /* Badges */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  /* Inputs */
+  .input {
+    @apply w-full bg-white/70 backdrop-blur-sm border border-slate-200/60 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-400/60 transition-all shadow-[0_1px_3px_rgba(0,0,0,0.03)];
+  }
+
+  /* Section Title */
+  .section-title {
+    @apply text-lg font-semibold text-slate-800 mb-4;
+  }
+
+  /* Navigation */
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 cursor-pointer;
+  }
+
+  .nav-item-active {
+    @apply nav-item bg-emerald-600/90 backdrop-blur-sm text-white shadow-[0_2px_12px_rgba(16,185,129,0.35)];
+  }
+
+  .nav-item-inactive {
+    @apply nav-item text-slate-600 hover:bg-white/60 hover:text-slate-900;
+  }
+
+  /* Glass Panel */
+  .glass-panel {
+    @apply bg-white/60 backdrop-blur-2xl rounded-2xl border border-white/40 shadow-[0_8px_32px_rgba(0,0,0,0.06)];
+  }
+
+  /* Gradient Backgrounds */
+  .bg-gradient-farm {
+    background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 30%, #f0f9ff 60%, #fefce8 100%);
+  }
+
+  .bg-gradient-sky {
+    background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 50%, #0369a1 100%);
+  }
+
+  .bg-gradient-earth {
+    background: linear-gradient(135deg, #eab308 0%, #ca8a04 50%, #a16207 100%);
+  }
+
+  /* Status Indicators */
+  .status-dot {
+    @apply w-2 h-2 rounded-full;
+  }
+
+  .status-dot-online {
+    @apply bg-emerald-500;
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+  }
+
+  .status-dot-away {
+    @apply bg-amber-400;
+  }
+
+  .status-dot-offline {
+    @apply bg-slate-400;
+  }
+}
+
+@layer utilities {
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .glass-effect {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+}
